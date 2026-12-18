@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طريقة تركيب Dukkan على متجر ووردبريس</title>
+<style>
+:root{--bg:#07040E;--panel:rgba(255,255,255,.035);--panel-2:rgba(255,255,255,.055);--line:rgba(168,150,255,.1);--line-2:rgba(168,150,255,.2);--hi:#F4F0FF;--mid:#BEB7D9;--low:#948DB2;--violet:#A78BFA;--deep:#7C3AED;--cyan:#22D3EE;--ok:#34D399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--hi);font-family:"Plus Jakarta Sans",Inter,system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:32px 18px 80px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.logo{width:44px;height:44px;border-radius:14px;background:rgba(167,139,250,.15);display:grid;place-items:center;color:var(--violet);font-size:20px;font-weight:700}
+h1{font-size:26px;margin:0 0 6px;font-weight:800}
+.sub{color:var(--low);font-size:14px;margin:0}
+.lead{background:var(--panel);border:1px solid var(--line-2);border-radius:16px;padding:16px 18px;color:var(--mid);font-size:14px;margin:22px 0 30px}
+.lead b{color:var(--hi)}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:22px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:linear-gradient(180deg,var(--deep),#5B21B6);display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.stitle{font-size:17px;font-weight:700}
+.what{color:var(--mid);font-size:14px;margin:0 0 12px}
+.do{background:var(--panel-2);border:1px solid var(--line-2);border-radius:12px;padding:11px 14px;font-size:14px;color:var(--hi);margin:0 0 14px}
+.do b{color:var(--violet)}
+img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line-2);display:block}
+.cap{color:var(--low);font-size:12px;margin:8px 0 0;text-align:center}
+code{background:rgba(167,139,250,.12);color:var(--violet);padding:1px 6px;border-radius:6px;font-size:13px;direction:ltr;display:inline-block}
+.dl{display:inline-flex;align-items:center;gap:8px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:12px;margin:6px 0 14px}
+.note{border-right:3px solid var(--cyan);background:rgba(34,211,238,.06);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--mid);margin:16px 0 0}
+.foot{margin-top:34px;color:var(--low);font-size:13px;text-align:center}
+a{color:var(--violet)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">د</div>
+    <div>
+      <h1>طريقة تركيب Dukkan على متجرك</h1>
+      <p class="sub">من تحميل الملف لحد ما التطبيق يقرأ منتجاتك وأوردراتك. كل صورة من شاشة حقيقية.</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    اللي محتاجه: متجر <b>ووردبريس</b> فيه <b>WooCommerce</b>، ودخول بحساب مدير (admin).
+    الوقت: حوالي 3 دقايق. مش محتاج أي كود ولا FTP.
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">1</div><div class="stitle">نزّل ملف البلاجن</div></div>
+    <p class="what">من صفحة التطبيق، في أول صندوق: «محتاج البلاجن على متجرك؟».</p>
+    <p class="do">اضغط <b>تحميل البلاجن · dukkan-store-bridge-1.0.0.zip · 25 KB</b> — هينزل على جهازك ملف اسمه <code>dukkan-store-bridge-1.0.0.zip</code>. سايبه زي ما هو، متفكّش الضغط عنه.</p>
+    <a class="dl" href="../plugins/dukkan-store-bridge-1.0.0.zip" download>تحميل البلاجن · dukkan-store-bridge-1.0.0.zip · 25 KB</a>
+    <img src="img/01-download.png" alt="صفحة التطبيق وفيها زر تحميل البلاجن">
+    <p class="cap">زر التحميل في صفحة التطبيق</p>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">2</div><div class="stitle">ادخل لوحة التحكم وافتح Plugins</div></div>
+    <p class="what">من متصفحك: <code>your-store.com/wp-admin</code> وادخل ببيانات المدير.</p>
+    <p class="do">من القائمة اللي على الشمال: <b>Plugins</b> ← <b>Add Plugin</b> (أو Add New).</p>
+    <img src="img/02-add-new.png" alt="صفحة Add Plugins وفيها زر Upload Plugin">
+    <p class="cap">صفحة Add Plugins — زر <b>Upload Plugin</b> فوق على الشمال</p>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">3</div><div class="stitle">اضغط Upload Plugin</div></div>
+    <p class="what">هيفتح لك صندوق صغير لرفع ملف الـ zip.</p>
+    <p class="do">اضغط <b>Upload Plugin</b> — هيظهرلك <b>Choose File</b> و <b>Install Now</b>.</p>
+    <img src="img/03-upload-form.png" alt="صندوق رفع البلاجن">
+    <p class="cap">صندوق الرفع بعد ما ضغطت Upload Plugin</p>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">4</div><div class="stitle">اختار الملف واضغط Install Now</div></div>
+    <p class="what">هنا بتختار الملف اللي نزّلته في الخطوة 1.</p>
+    <p class="do">اضغط <b>Choose File</b> ← اختار <code>dukkan-store-bridge-1.0.0.zip</code> ← بعدها اضغط <b>Install Now</b>.</p>
+    <img src="img/04-file-chosen.png" alt="الملف متختار وجاهز للتركيب">
+    <p class="cap">الملف متختار — زرار Install Now بقى شغال</p>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">5</div><div class="stitle">اضغط Activate</div></div>
+    <p class="what">ووردبريس هيركّب البلاجن ويقول لك إنه اتسطب. لازم تفعّله.</p>
+    <p class="do">اضغط <b>Activate Plugin</b>. هتلاقي رسالة خضراء <b>Plugin activated.</b> — وكلمة <b>Deactivate</b> تحت اسم البلاجن معناها إنه شغال.</p>
+    <img src="img/05-activated.png" alt="البلاجن اتفعّل">
+    <p class="cap">بعد التفعيل: رسالة Plugin activated. والبلاجن Active</p>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">6</div><div class="stitle">افتح قائمة Dukkan</div></div>
+    <p class="what">أول ما البلاجن يتفعّل، بتظهر قائمة جديدة اسمها <b>Dukkan</b> في الشمال تحت WooCommerce.</p>
+    <p class="do">اضغط <b>Dukkan</b>. هتلاقي صفحة فيها الحالة: نسخة WooCommerce، نسخة ووردبريس، وعنوان متجرك.</p>
+    <img src="img/06-dukkan-page.png" alt="صفحة إعدادات Dukkan">
+    <p class="cap">صفحة Dukkan — أول قسم: Status</p>
+    <div class="note">لو ظهر «Bridge is reachable, but WooCommerce is not active» يبقى WooCommerce مش مفعّل. فعّله الأول من Plugins.</div>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">7</div><div class="stitle">قول للبلاجن مين مسموح له يتصل</div></div>
+    <p class="what">القسم التاني: <b>2. Which address may connect</b>. هنا بتحط عنوان التطبيق بس (من غير أي مسار).</p>
+    <p class="do">اكتب <code>https://omarabdelaziz2.github.io</code> ← واضغط <b>Save addresses</b>. سطر لكل عنوان لو أكتر من واحد.</p>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">8</div><div class="stitle">اعمل اتصال جديد وخد التوكن</div></div>
+    <p class="what">القسم التالت: <b>3. Connections</b> ← <b>Create a connection</b>.</p>
+    <p class="do">اكتب اسم زي «تليفوني» في <b>Label</b> ← علّم <b>Allow changes</b> لو عايز التطبيق يعدّل أسعار ومخزون وأوردرات (سيبه فاضي لو قراءة بس) ← اضغط <b>Create connection token</b> ← انسخ التوكن اللي هيظهر.</p>
+    <img src="img/07-token.png" alt="التوكن بيظهر مرة واحدة">
+    <p class="cap">التوكن بيظهر مرة واحدة بس — انسخه من هنا على طول</p>
+    <div class="note">التوكن بيبدأ بـ <code>dkb_</code> ومش بيتعرض تاني. لو ضاع، اعمله Revoke واعمل واحد جديد.</div>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">9</div><div class="stitle">اربط التطبيق بالمتجر</div></div>
+    <p class="what">افتح التطبيق، وفي صفحة Connect your store في حاجتين:</p>
+    <p class="do"><b>Store address</b>: عنوان متجرك، زي <code>https://your-store.com</code> ← <b>CONNECTION TOKEN</b>: التوكن اللي نسخته ← اضغط <b>Connect</b>.</p>
+    <img src="img/01-download.png" alt="صفحة الاتصال في التطبيق">
+    <p class="cap">صفحة الاتصال — العنوان والتوكن وبعدها Connect</p>
+  </div>
+
+  <div class="step">
+    <div class="head"><div class="num">10</div><div class="stitle">خلاص — شوف متجرك جوه التطبيق</div></div>
+    <p class="what">أول قراءة بتحصل على طول، وبعدها كل شاشة بتفتح من النسخة اللي على جهازك.</p>
+    <p class="do">افتح <b>Products</b> و <b>Orders</b> — لو الأرقام هي هي اللي في متجرك، يبقى كله تمام.</p>
+    <img src="img/09-connected.png" alt="التطبيق متصل بالمتجر">
+    <p class="cap">Overview بعد الاتصال</p>
+    <img src="img/10-products.png" alt="المنتجات جوه التطبيق" style="margin-top:12px">
+    <p class="cap">Products من نفس المتجر</p>
+  </div>
+
+  <div class="note">
+    عايز تجرّب قبل ما تركّب؟ فيه متجر جاهز بيفتح في المتصفح من غير استضافة ولا حساب:
+    <a href="https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fomarabdelaziz2.github.io%2Fdukkan%2Fplayground%2Fblueprint.json" target="_blank" rel="noopener">افتح المتجر التجريبي</a>
+    — فيه WooCommerce والبلاجن و24 منتج و46 أوردر، وانت داخل كـ admin.
+  </div>
+
+  <p class="foot">Dukkan — كل الصور من شاشات حقيقية على ووردبريس 7.2 و WooCommerce 11.4.1.</p>
+</div>
+</body>
+</html>
