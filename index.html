@@ -286,5 +286,54 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   </head>
   <body>
     <div id="root"></div>
-  </body>
+  
+<script>
+/* Dukkan: a download link for the WordPress plugin, on the connect screen. */
+(function () {
+  var ZIP = 'https://omarabdelaziz2.github.io/dukkan/plugins/dukkan-store-bridge-1.0.0.zip';
+  var GUIDE = 'https://omarabdelaziz2.github.io/dukkan/guide/';
+  function build() {
+    var wrap = document.createElement('div');
+    wrap.setAttribute('data-dukkan-download', '1');
+    wrap.style.cssText = 'margin:0 0 18px;padding:14px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel-2);';
+    wrap.innerHTML =
+      '<div style="display:flex;gap:10px;align-items:flex-start;">' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div style="font-size:13px;font-weight:700;color:var(--hi);margin-bottom:3px;">محتاج البلاجن على متجرك؟ / Need the plugin?</div>' +
+          '<div style="font-size:12px;color:var(--low);line-height:1.5;">نزّل الملف وارفعه في ووردبريس، وبعدها اربط المتجر من هنا.</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;">' +
+        '<a href="' + ZIP + '" download style="display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:10px;background:var(--violet-deep);color:#fff;font-size:12px;font-weight:700;text-decoration:none;">' +
+          'تحميل البلاجن · dukkan-store-bridge-1.0.0.zip · 25 KB' +
+        '</a>' +
+        '<a href="' + GUIDE + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:10px;border:1px solid var(--line-2);color:var(--hi);font-size:12px;font-weight:600;text-decoration:none;">' +
+          'طريقة التركيب بالصور' +
+        '</a>' +
+      '</div>';
+    return wrap;
+  }
+  function place() {
+    var heading = null;
+    var all = document.querySelectorAll('h2');
+    for (var i = 0; i < all.length; i++) {
+      if ((all[i].textContent || '').trim() === 'Connect your store') { heading = all[i]; break; }
+    }
+    if (!heading) return false;
+    if (document.querySelector('[data-dukkan-download]')) return true;
+    var card = heading.closest('div.rounded-2xl') || heading.parentElement.parentElement.parentElement;
+    if (!card) return false;
+    card.insertBefore(build(), card.firstChild);
+    return true;
+  }
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    if (place() || tries > 120) { clearInterval(timer); }
+  }, 250);
+  new MutationObserver(function () { place(); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
+</body>
 </html>
